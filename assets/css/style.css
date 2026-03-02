@@ -1,0 +1,73 @@
+/* CEEL MACAAN - Styles */
+:root { --primary: #0d6efd; --primary-dark: #0a58ca; --sidebar-width: 260px; }
+body { font-family: system-ui, -apple-system, sans-serif; background: #f8f9fa; min-height: 100vh; }
+.login-page { background: linear-gradient(135deg, #0d6efd 0%, #0a58ca 100%); }
+
+/* Sidebar */
+.sidebar {
+    width: var(--sidebar-width);
+    min-height: 100vh;
+    background: linear-gradient(180deg, var(--primary) 0%, var(--primary-dark) 100%);
+    color: #fff;
+    flex-shrink: 0;
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 1000;
+    transition: transform 0.3s ease;
+}
+.sidebar-brand {
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+.sidebar-brand a { color: #fff; text-decoration: none; }
+.sidebar-nav { padding: 1rem 0; }
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1.5rem;
+    color: rgba(255,255,255,0.9);
+    text-decoration: none;
+    transition: background 0.2s;
+}
+.sidebar-link:hover { background: rgba(255,255,255,0.15); color: #fff; }
+.sidebar-link.active { background: rgba(255,255,255,0.2); color: #fff; font-weight: 600; }
+.sidebar-link i { font-size: 1.25rem; width: 1.5rem; }
+
+/* Main content */
+.main-wrapper { margin-left: var(--sidebar-width); min-height: 100vh; display: flex; flex-direction: column; }
+.topbar {
+    background: #fff;
+    padding: 1rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+.main-content { flex: 1; padding: 1.5rem; }
+
+/* Stats & cards */
+.stat-card { border-left: 4px solid var(--primary); position: relative; }
+.stat-card .stat-icon { position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); font-size: 2rem; opacity: 0.3; }
+.card { border: none; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+.table th { font-weight: 600; }
+
+/* Mobile */
+@media (max-width: 991px) {
+    .sidebar { transform: translateX(-100%); }
+    .sidebar.show { transform: translateX(0); }
+    .main-wrapper { margin-left: 0; }
+    .sidebar-toggle { display: block !important; }
+}
+.sidebar-toggle { display: none; }
+.sidebar-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 999;
+}
+.sidebar-overlay.show { display: block; }

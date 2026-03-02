@@ -1,0 +1,40 @@
+# CEEL MACAAN - Water Management System
+# Security and URL Rewriting
+
+# Enable Rewrite Engine
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /ceel_macaan/
+
+    # Block direct access to sensitive files/folders
+    RewriteRule ^config/ - [F,L]
+    RewriteRule ^includes/ - [F,L]
+    RewriteRule ^database/ - [F,L]
+    RewriteRule ^\.git - [F,L]
+
+    # Hide .php extension - Clean URLs
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME}\.php -f
+    RewriteRule ^(.*)$ $1.php [L]
+
+    # Redirect / to /dashboard or /auth/login
+    RewriteRule ^$ index.php [L]
+</IfModule>
+
+# Disable directory listing
+Options -Indexes
+
+# Prevent access to sensitive file types
+<FilesMatch "\.(sql|log|ini|env|json|lock)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+</FilesMatch>
+
+# Security headers (optional - may not be available on all servers)
+# <IfModule mod_headers.c>
+#     Header set X-Content-Type-Options "nosniff"
+# </IfModule>
+
+# Disable server signature
+ServerSignature Off
